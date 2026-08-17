@@ -7,6 +7,9 @@ type T[V any] struct {
 func Of[V any](v V) T[V] { return T[V]{ptr: &v} }
 
 func (o T[V]) Get() (V, bool) {
-	// BUG: no nil check
+	if o.ptr == nil {
+		var zero V
+		return zero, false
+	}
 	return *o.ptr, true
 }
